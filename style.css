@@ -1,0 +1,720 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'DM Sans', sans-serif;
+    background-color: #F8F6F2;
+    color: #35333B;
+}
+.dashboard{
+    display:flex;
+    min-height:100vh;
+
+}
+.sidebar{
+     width: 250px;
+    background-color: #EEEAF5;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+}
+.logo{
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+     color: #77658F;
+    margin-bottom: 45px;
+}
+nav{
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+}
+nav a{
+    text-decoration: none;
+    color: #66616F;
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+nav a:hover,
+nav a.active {
+    background-color: #DCD3EB;
+    color: #5F4C7C;
+}
+
+.sidebar-footer{
+    margin-top: auto;
+     color: #81778E;
+    font-size: 13px;
+
+}
+.main-content{
+    flex:1;
+    padding: 45px;
+}
+.topbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+.topbar h1{
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+.topbar p {
+    color: #88838E;
+}
+
+#themeBtn{
+    border:none;
+     background-color: #EEEAF5;
+     padding:12px 16px;
+     border-radius: 12px;
+     cursor: pointer;
+     font-size: 20px;
+}
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 35px;
+    width: 100%;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 18px;
+    min-width: 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.card h3 {
+    color: #89838F;
+    font-size: 14px;
+    font-weight: 500;
+}
+.card h2{
+    font-size: 32px;
+    color: #77658F;
+    margin: 12px 0;
+}
+.card p {
+    font-size: 13px;
+    color: #AAA4AF;
+}
+.task-section{
+    background-color: white;
+    padding:30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+.task-section h2{
+    font-family: 'Playfair Display', serif;
+    font-size: 2px;
+    margin-bottom: 25px;
+}
+.task-input{
+    display:flex;
+    gap:12px;
+    margin-bottom: 25px;
+}
+.task-input input{
+    flex:1;
+    padding:14px;
+    border:1px solid #E8E4ED;
+    border-radius: 10px;
+    outline:none;
+    font-size:14px;
+}
+.task-input input:focus {
+    border-color: #A795C5;
+}
+.task-input button {
+    background-color: #8976A5;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.task-input button:hover {
+    background-color: #6E5A8B;
+}
+#taskList{
+    list-style: none;
+
+}
+#taskList li{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #F0EDF3;
+}
+@media (mx-width:768px){
+    .dashboard{
+        flex-direction: column;
+    }
+    .sidebar{
+        width:100%;
+        padding:20px;
+    }
+    .logo{
+        margin-bottom: 20px;
+    }
+    nav{
+        flex-direction:row;
+        flex-wrap:wrap;
+
+    }
+    .main-content{
+        padding:20px;
+    }
+    .overview{
+        grid-template-columns: 1fr;
+    }
+    .topbar h1{
+        font-size: 25px;
+    }
+}
+
+/* Task List Improvements */
+
+#taskList li {
+    gap: 15px;
+}
+
+#taskList li span {
+    flex: 1;
+    font-size: 14px;
+}
+
+/* Completed Task */
+
+#taskList li span.completed {
+    text-decoration: line-through;
+    color: #AAA4AF;
+}
+
+/* Checkbox */
+
+#taskList input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #8976A5;
+    cursor: pointer;
+}
+
+/* Delete Button */
+
+.delete-btn {
+    border: none;
+    background-color: #FCEDEF;
+    color: #B66D7C;
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #F5D9DE;
+}
+
+/* Dark Mode */
+
+body.dark-mode {
+    background-color: #201E27;
+    color: #F5F0FA;
+}
+
+.dark-mode .sidebar {
+    background-color: #292535;
+}
+
+.dark-mode .logo,
+.dark-mode .sidebar-footer {
+    color: #D3C2ED;
+}
+
+.dark-mode nav a {
+    color: #D5CCDF;
+}
+
+.dark-mode nav a:hover,
+.dark-mode nav a.active {
+    background-color: #49405A;
+    color: white;
+}
+
+.dark-mode .card,
+.dark-mode .task-section {
+    background-color: #302C39;
+}
+
+.dark-mode .card h3,
+.dark-mode .card p,
+.dark-mode .task-section h2,
+.dark-mode .topbar p {
+    color: #D5CCDF;
+}
+
+.dark-mode .card h2 {
+    color: #C7AFE8;
+}
+
+.dark-mode .task-input input {
+    background-color: #403A4B;
+    color: white;
+    border-color: #5A5068;
+}
+
+.dark-mode .task-input input::placeholder {
+    color: #C1B7CB;
+}
+
+.dark-mode #taskList li {
+    border-color: #494252;
+}
+
+.dark-mode #taskList li span {
+    color: #F5F0FA;
+}
+
+.dark-mode #taskList li span.completed {
+    color: #A49AAE;
+}
+
+.dark-mode #themeBtn {
+    background-color: #49405A;
+}
+
+/* DAILY STUDY PLANNER */
+
+.planner-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-top: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.planner-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.planner-description {
+    color: #99919F;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.planner-input {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.planner-input input {
+    padding: 13px;
+    border: 1px solid #E8E4ED;
+    border-radius: 10px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.planner-input input:focus {
+    border-color: #A795C5;
+}
+
+.planner-input button {
+    background-color: #8976A5;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.planner-input button:hover {
+    background-color: #6E5A8B;
+}
+
+.schedule-container h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+#scheduleList {
+    list-style: none;
+}
+
+#scheduleList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border-bottom: 1px solid #F0EDF3;
+}
+
+#scheduleList li div {
+    flex: 1;
+}
+
+#scheduleList li strong {
+    color: #77658F;
+}
+
+#scheduleList li p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+#scheduleList li small {
+    color: #99919F;
+}
+
+/* Dark mode planner */
+
+.dark-mode .planner-section {
+    background-color: #302C39;
+}
+
+.dark-mode .planner-description,
+.dark-mode .schedule-container h3 {
+    color: #D5CCDF;
+}
+
+.dark-mode .planner-input input {
+    background-color: #403A4B;
+    color: white;
+    border-color: #5A5068;
+}
+
+.dark-mode #scheduleList li {
+    border-color: #494252;
+}
+
+.dark-mode #scheduleList li strong {
+    color: #C7AFE8;
+}
+
+.dark-mode #scheduleList li p {
+    color: #F5F0FA;
+}
+
+/* STUDY TIMER */
+
+.timer-section {
+    background: white;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 25px;
+}
+
+.timer-section h2 {
+    font-family: Georgia, serif;
+    color: #30233f;
+    margin-bottom: 10px;
+}
+
+.timer-section > p {
+    color: #9885a9;
+    margin-bottom: 25px;
+}
+
+.timer-card {
+    background: #f5f0fa;
+    border-radius: 22px;
+    padding: 35px 20px;
+    text-align: center;
+    max-width: 650px;
+    margin: auto;
+}
+
+.timer-modes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.mode-btn {
+    border: none;
+    background: white;
+    color: #806d99;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.mode-btn.active {
+    background: #927bab;
+    color: white;
+}
+
+.timer-display {
+    font-size: 75px;
+    font-weight: bold;
+    color: #806b9b;
+    margin: 20px 0;
+    font-family: Georgia, serif;
+}
+
+.timer-message {
+    color: #9885a9;
+    margin-bottom: 25px;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.timer-controls button {
+    border: none;
+    background: #927bab;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.timer-controls button:hover {
+    background: #765f91;
+}
+
+#reset-timer {
+    background: #f5dfe8;
+    color: #a65f7b;
+}
+
+/* CIRCULAR TIMER PROGRESS */
+
+.timer-progress {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #927bab 100%,
+        #e6dcef 0%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 25px auto;
+    position: relative;
+}
+
+.timer-progress::before {
+    content: "";
+    position: absolute;
+
+    width: 205px;
+    height: 205px;
+
+    background: #f5f0fa;
+    border-radius: 50%;
+}
+
+.timer-progress .timer-display {
+    position: relative;
+    z-index: 1;
+
+    margin: 0;
+    font-size: 55px;
+}
+
+/* COMPLETED SESSION COUNTER */
+
+.session-counter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    background: #ffffff;
+    border-radius: 15px;
+
+    color: #806b9b;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#completed-sessions {
+    background: #eee7f5;
+    padding: 8px 16px;
+    border-radius: 10px;
+
+    font-size: 22px;
+    color: #806b9b;
+}
+
+/* SUBJECT TRACKER */
+
+.subject-section {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.subject-section h2 {
+    color: #806d99;
+    margin-bottom: 10px;
+}
+
+.subject-description {
+    color: #777777;
+    margin-bottom: 20px;
+}
+
+.subject-input {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.subject-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #e2d9eb;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.subject-input input:focus {
+    border-color: #927bab;
+}
+
+.subject-input button {
+    background: #927bab;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.subject-input button:hover {
+    background: #806d99;
+}
+
+.subject-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* SUBJECT PROGRESS BAR */
+
+.subject-card {
+    background: #f9f6fc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #eee6f5;
+}
+
+.subject-card h3 {
+    color: #806d99;
+    margin-bottom: 12px;
+}
+
+.subject-card p {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e6dcef;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #927bab;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.subject-card input[type="range"] {
+    width: 100%;
+    accent-color: #927bab;
+    cursor: pointer;
+}
+.overall-progress {
+    background: #f5f0fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #806d99;
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+    background: #1e1b24;
+    color: #f5f0fa;
+}
+
+.dark-mode .sidebar,
+.dark-mode .card,
+.dark-mode .task-section,
+.dark-mode .planner-section,
+.dark-mode .timer-section,
+.dark-mode .subject-section {
+    background: #2b2633;
+    color: #f5f0fa;
+}
+
+.dark-mode .subject-card,
+.dark-mode .timer-card {
+    background: #393142;
+    color: #ffffff;
+}
+
+.dark-mode input {
+    background: #393142;
+    color: white;
+    border-color: #665879;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode p {
+    color: #f5f0fa;
+}

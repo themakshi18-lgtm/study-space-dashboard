@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Space | Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">✿ Study Space</h2>
+
+            <nav>
+                <a href="#" class="active">🏠 Dashboard</a>
+                <a href="#">📅 My Planner</a>
+                <a href="#">📝 My Tasks</a>
+                <a href="#subjects">📚 Subjects</a>
+               <a href="#study-timer">⏱ Study Timer</a>
+            </nav>
+
+            <p class="sidebar-footer">Make today count ✨</p>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Good Morning! ☀️</h1>
+                    <p>Let's make today productive.</p>
+                </div>
+
+                <button id="themeBtn">🌙</button>
+
+            </header>
+
+
+            <!-- THREE DASHBOARD CARDS -->
+            <section class="overview">
+
+                <!-- CARD 1 -->
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <h2 id="totalTasks">0</h2>
+                    <p>Tasks planned</p>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="card">
+                    <h3>Completed</h3>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks finished</p>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="card">
+                    <h3>Pending</h3>
+                    <h2 id="pendingTasks">0</h2>
+                    <p>Tasks remaining</p>
+                </div>
+<!-- CARD 4: STUDY SESSIONS -->
+
+                <div class="card">
+
+                <h3>Study Sessions 🏆</h3>
+
+                <h2 id="dashboardSessions">0</h2>
+
+                <p>Sessions completed</p>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- TASK MANAGER -->
+            <section class="task-section">
+
+                <h2>My Tasks 📝</h2>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter your task..."
+                    >
+
+                    <button id="addTaskBtn">
+                        + Add Task
+                    </button>
+
+                </div>
+
+                <ul id="taskList"></ul>
+
+            </section>
+            <section class="planner-section">
+                <h2>My Planner 📅</h2>
+                <p class="planner-description">
+                    Plan your study sessions and stay organized.
+                </p>
+                <div class="planner-input">
+                    <input type="date" id="studyDate">
+                    <input
+                    type="text"
+                    id="subjectInput"
+                    placeholder="Enter subject..."
+                    >
+                    <input
+                    type="text"
+                    id="activityInput"
+                    placeholder="What do you need to study?"
+                    >
+                    <input
+                    type="time"
+                    id="studyTime">
+                    <button id="addStudyBtn">Add Study Session</button>
+
+                    
+                </div>
+                <div class="schedule-container">
+                    <h3>Upcoming Study Sessions</h3>
+                    <ul id="scheduleList"></ul>
+                </div>
+
+                
+
+            </section>
+            <section class="timer-section" id="study-timer">
+                <h2>Study Timer</h2>
+                <p>Stay focused, one session at a time.</p>
+                <div class="timer-card">
+                    <div class="timer-modes">
+                        <button class="mode-btn active" data-mode="focus">
+                            Focus
+                        </button>
+                        <button class="mode-btn" data-mode="short">
+                            Short Break
+                        </button>
+                        <button class="mode-btn" data-mode="long">
+                            Long Break
+                        </button>
+                    </div>
+                   <div class="timer-progress" id="timer-progress">
+                    <div class="timer-display" id="timer-display">25:00</div>
+                    </div>
+                    <p class="timer-message" id="timer-message">Time to focus!</p>
+                    <div class="session-counter">
+                         <span>🏆 Completed Sessions</span>
+                         <span id="completed-sessions">0</span>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-timer">Start</button>
+                        <button id="pause-timer">Pause</button>
+                        <button id="reset-timer">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUBJECT TRACKER -->
+            <section class="subject-section" id="subjects">
+
+                <h2>My Subjects 📚</h2>
+
+                <p class="subject-description">
+                    Track your subjects and monitor your study progress.
+                </p>
+
+                <div class="subject-input">
+
+                    <input
+                        type="text"
+                        id="subjectName"
+                        placeholder="Enter subject name..."
+                    >
+
+                    <button id="addSubjectBtn">
+                        + Add Subject
+                    </button>
+
+                </div>
+                <div class="overall-progress">
+    <h3>Overall Progress</h3>
+    <h2 id="overallProgress">0%</h2>
+</div>
+
+                <div class="subject-list" id="subjectList">
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
